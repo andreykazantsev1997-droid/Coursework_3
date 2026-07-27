@@ -1,5 +1,5 @@
 import requests
-from airplanes import take_planes
+from data.airplanes import take_planes
 
 def take_coordinates(country_name):
     """Функция для нахождения страны по координатам с источника"""
