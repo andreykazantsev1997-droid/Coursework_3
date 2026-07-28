@@ -7,7 +7,7 @@ db = DBManager()
 db.create_tables()
 countries_in_db = db.get_countries()
 
-countries = ["Belarus", "Norway", "Sweden", "Poland"]
+countries = ["Belarus", "Norway", "Sweden", "Poland", "Latvia", "Germany", "Spain", "Italy", "Russia", "Belgium"]
 all_planes = []
 if not countries_in_db:
     for country in countries:
@@ -29,3 +29,8 @@ for row in countries_in_db:
     for plane in planes:
         db.insert_airplane(country_id, plane)
     time.sleep(1)
+
+print(db.get_countries_and_aeroplanes_count())
+print(db.get_avg_speed())
+print(db.get_aeroplanes_with_higher_speed())
+print(db.get_aeroplanes_with_keyword('ACA'))
