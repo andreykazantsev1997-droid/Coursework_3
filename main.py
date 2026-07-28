@@ -1,15 +1,31 @@
 from data.search import take_coordinates
 from data.airplanes import take_planes
 import time
+from database.db_manager import DBManager
+
+db = DBManager()
+db.create_tables()
+countries_in_db = db.get_countries()
 
 countries = ["Belarus", "Norway", "Sweden", "Poland"]
 all_planes = []
-for country in countries:
-    coordinates = take_coordinates(country)
-    if coordinates is not None:
-        planes = take_planes(coordinates)
-        all_planes.extend(planes)
-        time.sleep(1)
+if not countries_in_db:
+    for country in countries:
+        coordinates = take_coordinates(country)
+        if coordinates is not None:
+            db.insert_country(country, coordinates)
+            time.sleep(1)
+    countries_in_db = db.get_countries()
 
-print(f"Всего самолетов: {len(all_planes)}")
-print(all_planes)
+for row in countries_in_db:
+    country_id = row[0]
+    coords_dict = {
+        "min_lat": row[2],
+        "max_lat": row[3],
+        "min_lon": row[4],
+        "max_lon": row[5]
+    }
+    planes = take_planes(coords_dict)
+    for plane in planes:
+        db.insert_airplane(country_id, plane)
+    time.sleep(1)

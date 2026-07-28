@@ -13,5 +13,7 @@ def take_planes(coordinates_dict):
         params=params
     )
     data = response.json()
-    plane_list = data["states"]
-    return plane_list
+    if data and data.get("states") is not None:
+        plane_list = data["states"]
+        return plane_list
+    return []
